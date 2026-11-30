@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillSwap · 用你会的手艺，换一门想学的</title>
+<meta name="description" content="SkillSwap 是一个双向匹配的技能互换平台：发布你能教的和想学的，找到真正互补的人，用一次交换代替一笔学费。">
+<meta name="theme-color" content="#f4eee2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c4471f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23fffdf7'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13"/><path d="m14 5 3 3-3 3"/><path d="M20 16H7"/><path d="m10 13-3 3 3 3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M9.4 9.2h5.2M9.4 12h5.2M12 7.8v8.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 11.5 2 2 4-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3.5 10h17"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 5-2 14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.4"/><path d="M8 7l1.5-2h5L16 7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 3.8 5.5 3.8 8.5s-1.2 5.9-3.8 8.5c-2.6-2.6-3.8-5.5-3.8-8.5s1.2-5.9 3.8-8.5z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v6.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.6a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8 6c0-1 1-1.4 1-2.4"/><path d="M12 6c0-1 1-1.4 1-2.4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="demo-banner" id="demo-banner">
+  <div class="shell demo-banner-inner">
+    <p><strong>产品原型</strong> 所有资料和交换记录都是演示数据，只保存在你的浏览器本地。</p>
+    <button class="demo-banner-close" type="button" data-action="dismiss-banner" aria-label="关闭提示">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+</div>
+
+<header class="site-header" data-component="SiteHeader">
+  <div class="shell header-inner">
+    <a class="brand" href="index.html#/home" aria-label="SkillSwap 首页">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">SkillSwap</span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航" data-component="MainNav">
+      <a href="index.html#/home" data-nav="home">首页</a>
+      <a href="index.html#/discover" data-nav="discover">发现技能</a>
+      <a href="index.html#/swaps" data-nav="swaps">我的交换</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="coin-pill" title="技能币余额">
+        <svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg>
+        <span data-coin-balance>120</span>
+        <span class="sr-only">技能币</span>
+      </span>
+      <a class="avatar-link" href="index.html#/profile" aria-label="我的名片">
+        <span class="avatar avatar-sm tone-1" data-me-avatar>满</span>
+      </a>
+      <button class="btn btn-primary btn-sm" type="button" data-action="open-publish">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        发布技能
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" data-component="Main">
+
+  <!-- ===== 首页 ===== -->
+  <section class="view" id="view-home" data-view="home" data-component="HomeView">
+
+    <div class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>双向匹配 · 技能互换市集</p>
+          <h1 class="display">你会一点，<br>我会一点，<br><span class="display-accent">换着就会了。</span></h1>
+          <p class="lede">不报班，也不硬扛自学。把你会的那点本事拿出来，换一门一直想学的手艺。教的人被看见，学的人不用花冤枉钱。</p>
+
+          <form class="searchbar" id="hero-search-form" role="search">
+            <label class="sr-only" for="hero-search">搜索想学的技能</label>
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="hero-search" name="q" type="search" placeholder="想学点什么？吉他、Python、咖啡拉花" autocomplete="off">
+            <button class="btn btn-primary" type="submit">找搭子</button>
+          </form>
+
+          <div class="hot-row">
+            <span class="hot-label">大家在换</span>
+            <button class="chip chip-ghost" type="button" data-hot="吉他">吉他</button>
+            <button class="chip chip-ghost" type="button" data-hot="Python">Python</button>
+            <button class="chip chip-ghost" type="button" data-hot="咖啡拉花">咖啡拉花</button>
+            <button class="chip chip-ghost" type="button" data-hot="摄影">摄影</button>
+            <button class="chip chip-ghost" type="button" data-hot="法语">法语</button>
+            <button class="chip chip-ghost" type="button" data-hot="剪辑">剪辑</button>
+          </div>
+
+          <ul class="trust-row">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>实名与作品</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>互评留痕</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg>技能币兜底</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="双向匹配示意：陈屿教你 Python，你教陈屿吉他">
+          <div class="swap-card swap-card-a">
+            <div class="swap-card-head">
+              <span class="avatar tone-2">陈</span>
+              <div>
+                <p class="swap-name">陈屿</p>
+                <p class="swap-meta">杭州 · 每周二、四晚</p>
+              </div>
+              <span class="tag tag-sage">能教</span>
+            </div>
+            <p class="swap-skill">Python 入门</p>
+            <p class="swap-foot">想学 <strong>吉他</strong></p>
+          </div>
+
+          <div class="swap-thread" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="swap-stamp" aria-hidden="true">换</div>
+
+          <div class="swap-card swap-card-b">
+            <div class="swap-card-head">
+              <span class="avatar tone-1">满</span>
+              <div>
+                <p class="swap-name">你 · 林小满</p>
+                <p class="swap-meta">杭州 · 每周三晚</p>
+              </div>
+              <span class="tag tag-gold">能教</span>
+            </div>
+            <p class="swap-skill">吉他弹唱</p>
+            <p class="swap-foot">想学 <strong>Python</strong></p>
+          </div>
+
+          <div class="match-badge">
+            <svg class="icon" aria-hidden="true"><use href="#i-swap"></use></svg>
+            双向匹配 <strong>92</strong> 分
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section-matches" data-component="TodayMatches">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">为你匹配</p>
+            <h2>今天有 <span id="home-match-count">3</span> 个人，正好缺你会的那一手</h2>
+            <p class="section-sub">匹配不是猜你喜欢，而是看两边能不能真正换起来：他想学的，你会教；你想学的，他会教。</p>
+          </div>
+          <a class="text-link" href="index.html#/discover">看全部 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div class="match-grid" id="home-match-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-market" data-component="SkillMarket">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">技能市集</p>
+            <h2>从一门你感兴趣的手艺开始逛</h2>
+          </div>
+        </div>
+        <div class="market-grid" id="market-grid">
+          <button class="market-tile" type="button" data-category="music">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg></span>
+            <span class="market-name">乐器</span>
+            <span class="market-count" data-cat-count="music">—</span>
+          </button>
+          <button class="market-tile" type="button" data-category="code">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+            <span class="market-name">编程</span>
+            <span class="market-count" data-cat-count="code">—</span>
+          </button>
+          <button class="market-tile" type="button" data-category="image">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"></use></svg></span>
+            <span class="market-name">影像</span>
+            <span class="market-count" data-cat-count="image">—</span>
+          </button>
+          <button class="market-tile" type="button" data-category="language">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <span class="market-name">语言</span>
+            <span class="market-count" data-cat-count="language">—</span>
+          </button>
+          <button class="market-tile" type="button" data-category="craft">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-cup"></use></svg></span>
+            <span class="market-name">手作</span>
+            <span class="market-count" data-cat-count="craft">—</span>
+          </button>
+          <button class="market-tile" type="button" data-category="body">
+            <span class="market-icon"><svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg></span>
+            <span class="market-name">身体</span>
+            <span class="market-count" data-cat-count="body">—</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-how" data-component="HowItWorks">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">怎么换</p>
+            <h2>一次交换，只要三步</h2>
+          </div>
+        </div>
+        <ol class="step-grid">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>亮出你能教的</h3>
+            <p>不用是大师，能带人入门就够。写清水平、形式和能约的时间，别人才知道怎么跟你换。</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>看双向匹配</h3>
+            <p>平台同时比对两边：他想学的是不是你会教，你想学的是不是他会教。对上了再开口。</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>换完互相评价</h3>
+            <p>每节课有记录，结束时互评一次。信用和技能币都留在这里，下一次交换会更顺。</p>
+          </li>
+        </ol>
+        <div class="coin-note">
+          <span class="coin-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg></span>
+          <div>
+            <h3>课时不对等，就用技能币补差额</h3>
+            <p>你会吉他、他想学吉他，但他只会做咖啡、你暂时不想学。先收下技能币，下次换别人。技能币不替代交换，只让交换更容易发生。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-trust" data-component="TrustPanel">
+      <div class="shell trust-panel">
+        <div class="trust-copy">
+          <p class="eyebrow">为什么敢换</p>
+          <h2>放心换，是因为每一步都留痕</h2>
+          <p class="section-sub">陌生人之间最难的是信任。所以我们把身份、作品、课时和评价都放在明面上，让一次交换可查、可退、可追。</p>
+          <div class="trust-list">
+            <div class="trust-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+              <div><h3>实名与作品</h3><p>能教什么是写出来的，也是能看到的。</p></div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+              <div><h3>课时与履约</h3><p>上过几次、有没有爽约，记录不会消失。</p></div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <div><h3>双向评价</h3><p>教的人和学的人都要评价，分数才不偏。</p></div>
+            </div>
+            <div class="trust-item">
+              <svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg>
+              <div><h3>技能币记录</h3><p>补差、结余、冻结都留在账上，随时能看。</p></div>
+            </div>
+          </div>
+        </div>
+        <figure class="quote-card">
+          <blockquote>
+            <p>“我用三个晚上教会邻居剪片子，换回来十节吉他课。现在我能给他配乐，他能帮我剪 vlog。”</p>
+          </blockquote>
+          <figcaption>
+            <span class="avatar tone-3">孜</span>
+            <span><strong>阿孜</strong><small>咖啡师 · 已完成 17 次交换</small></span>
+          </figcaption>
+          <span class="quote-tag">演示评价</span>
+        </figure>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===== 发现 ===== -->
+  <section class="view" id="view-discover" data-view="discover" data-component="DiscoverView" hidden>
+    <div class="shell page-head">
+      <p class="eyebrow">发现</p>
+      <h1 class="page-title">发现技能搭子</h1>
+      <p class="page-sub">先看他想学什么，再看他能教什么。两边对得上，才值得开口。</p>
+    </div>
+
+    <div class="shell discover-layout">
+      <aside class="filters" aria-label="筛选条件">
+        <div class="filter-group">
+          <h2 class="filter-title">技能类别</h2>
+          <div class="chip-wrap" id="filter-category">
+            <button class="chip is-active" type="button" data-filter="cat" data-value="all">全部</button>
+            <button class="chip" type="button" data-filter="cat" data-value="music">乐器</button>
+            <button class="chip" type="button" data-filter="cat" data-value="code">编程</button>
+            <button class="chip" type="button" data-filter="cat" data-value="image">影像</button>
+            <button class="chip" type="button" data-filter="cat" data-value="language">语言</button>
+            <button class="chip" type="button" data-filter="cat" data-value="craft">手作</button>
+            <button class="chip" type="button" data-filter="cat" data-value="body">身体</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-title">交换方式</h2>
+          <div class="chip-wrap" id="filter-mode">
+            <button class="chip is-active" type="button" data-filter="mode" data-value="all">不限</button>
+            <button class="chip" type="button" data-filter="mode" data-value="online">线上</button>
+            <button class="chip" type="button" data-filter="mode" data-value="local">同城</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-title">可交换时间</h2>
+          <div class="chip-wrap" id="filter-time">
+            <button class="chip is-active" type="button" data-filter="time" data-value="all">不限</button>
+            <button class="chip" type="button" data-filter="time" data-value="weeknight">工作日晚上</button>
+            <button class="chip" type="button" data-filter="time" data-value="weekend">周末</button>
+          </div>
+        </div>
+
+        <button class="btn btn-ghost btn-block" type="button" id="filter-reset">清空筛选</button>
+      </aside>
+
+      <div class="discover-main">
+        <form class="searchbar searchbar-inline" id="discover-search-form" role="search">
+          <label class="sr-only" for="discover-search">在结果中搜索技能或名字</label>
+          <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="discover-search" name="q" type="search" placeholder="搜技能、名字或城市" autocomplete="off">
+          <button class="btn btn-secondary" type="submit">搜索</button>
+        </form>
+
+        <div class="result-bar">
+          <p><strong id="result-count">0</strong> 位搭子符合条件</p>
+          <p class="result-hint">按双向匹配度排序</p>
+        </div>
+
+        <div class="card-grid" id="discover-grid"></div>
+
+        <div class="empty-state" id="discover-empty" hidden>
+          <span class="empty-mark" aria-hidden="true">
+            <svg class="icon"><use href="#i-search"></use></svg>
+          </span>
+          <h2>这个组合下暂时没有人</h2>
+          <p>换一个类别，或者把时间放宽一点。也可以先去发布你想学的技能，让合适的人找到你。</p>
+          <div class="empty-actions">
+            <button class="btn btn-secondary" type="button" id="empty-reset">清空筛选</button>
+            <button class="btn btn-primary" type="button" data-action="open-publish">发布我想学的</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 匹配详情 ===== -->
+  <section class="view" id="view-match" data-view="match" data-component="MatchView" hidden>
+    <div class="shell" id="match-root">
+      <p class="muted-note">正在整理这位搭子的名片…</p>
+    </div>
+  </section>
+
+  <!-- ===== 我的名片 ===== -->
+  <section class="view" id="view-profile" data-view="profile" data-component="ProfileView" hidden>
+    <div class="shell page-head page-head-row">
+      <div>
+        <p class="eyebrow">我的名片</p>
+        <h1 class="page-title">你拿得出手的，比想象中多</h1>
+      </div>
+      <button class="btn btn-secondary" type="button" data-action="open-publish">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        添加技能
+      </button>
+    </div>
+
+    <div class="shell profile-layout">
+      <div class="profile-main">
+        <section class="profile-card" data-component="ProfileIdentity">
+          <div class="profile-head">
+            <span class="avatar avatar-xl tone-1" data-me-avatar>满</span>
+            <div class="profile-id">
+              <h2 id="profile-name">林小满</h2>
+              <p class="profile-meta">
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+                <span id="profile-place">杭州 · 可线上 / 同城</span>
+              </p>
+              <p class="profile-bio">白天做品牌设计，晚上教人弹吉他。正在用换来的课时学 Python，想做一个能自动整理相册的小工具。</p>
+            </div>
+            <button class="icon-btn" type="button" data-action="open-publish" aria-label="编辑我的名片">
+              <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+            </button>
+          </div>
+
+          <dl class="stat-row">
+            <div><dt>信用</dt><dd id="stat-rating">4.9</dd></div>
+            <div><dt>完成交换</dt><dd id="stat-swaps">12 次</dd></div>
+            <div><dt>技能币</dt><dd id="stat-coins">120</dd></div>
+            <div><dt>回复时间</dt><dd>通常 2 小时内</dd></div>
+          </dl>
+        </section>
+
+        <section class="profile-block" data-component="MyTeaches">
+          <div class="block-head">
+            <h2>我能教</h2>
+            <button class="text-link" type="button" data-action="open-publish" data-mode="teach">添加一门 <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          </div>
+          <div class="skill-list" id="teach-list"></div>
+        </section>
+
+        <section class="profile-block" data-component="MyWants">
+          <div class="block-head">
+            <h2>我想学</h2>
+            <button class="text-link" type="button" data-action="open-publish" data-mode="want">添加一门 <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+          </div>
+          <div class="want-list" id="want-list"></div>
+          <div class="empty-inline" id="want-empty" hidden>
+            <p>还没写想学什么。写上之后，平台才知道该把谁推给你。</p>
+            <button class="btn btn-secondary btn-sm" type="button" data-action="open-publish" data-mode="want">写下第一门想学的</button>
+          </div>
+        </section>
+
+        <section class="profile-block" data-component="MyReviews">
+          <div class="block-head">
+            <h2>收到的评价</h2>
+            <span class="block-note" id="review-count">2 条</span>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </section>
+      </div>
+
+      <aside class="profile-side">
+        <section class="side-card" data-component="Availability">
+          <h2>可交换时间</h2>
+          <div class="chip-wrap" id="me-times"></div>
+          <p class="side-note">时间对得上，匹配才有意义。这里的时间会参与双向匹配计算。</p>
+        </section>
+
+        <section class="side-card" data-component="SwapRules">
+          <h2>交换守则</h2>
+          <ul class="rule-list">
+            <li>第一次交换建议 1 小时，先试一次再约长期。</li>
+            <li>临时改期请提前 24 小时说一声。</li>
+            <li>课时差异用技能币补齐，别憋着不说。</li>
+            <li>评价只写这次交换，不写人身攻击。</li>
+          </ul>
+        </section>
+
+        <section class="side-card side-card-quiet" data-component="DemoTools">
+          <h2>演示工具</h2>
+          <p class="side-note">想回到初始状态，可以重置浏览器里保存的演示数据。</p>
+          <button class="btn btn-ghost btn-block" type="button" data-action="reset-demo">重置演示数据</button>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== 我的交换 ===== -->
+  <section class="view" id="view-swaps" data-view="swaps" data-component="SwapsView" hidden>
+    <div class="shell page-head">
+      <p class="eyebrow">我的交换</p>
+      <h1 class="page-title">从开口到互评，每一步都看得见</h1>
+      <p class="page-sub">交换不是点一下按钮就结束。确认、上课、互评，每个状态都可以在这里推进。</p>
+    </div>
+
+    <div class="shell swap-layout">
+      <div class="swap-main">
+        <div class="swap-tabs" role="tablist" aria-label="交换状态筛选">
+          <button class="swap-tab is-active" type="button" data-swap-tab="all" role="tab" aria-selected="true">全部 <span data-tab-count="all">0</span></button>
+          <button class="swap-tab" type="button" data-swap-tab="pending" role="tab" aria-selected="false">待确认 <span data-tab-count="pending">0</span></button>
+          <button class="swap-tab" type="button" data-swap-tab="active" role="tab" aria-selected="false">进行中 <span data-tab-count="active">0</span></button>
+          <button class="swap-tab" type="button" data-swap-tab="review" role="tab" aria-selected="false">待互评 <span data-tab-count="review">0</span></button>
+          <button class="swap-tab" type="button" data-swap-tab="done" role="tab" aria-selected="false">已完成 <span data-tab-count="done">0</span></button>
+        </div>
+
+        <div class="swap-list" id="swap-list"></div>
+
+        <div class="empty-state" id="swap-empty" hidden>
+          <span class="empty-mark" aria-hidden="true"><svg class="icon"><use href="#i-swap"></use></svg></span>
+          <h2>这个状态下还没有交换</h2>
+          <p>去发现页看看谁和你互补，发起第一次交换。发出后就会出现在「待确认」里。</p>
+          <button class="btn btn-primary" type="button" id="swap-empty-go">去找搭子</button>
+        </div>
+      </div>
+
+      <aside class="swap-side">
+        <section class="side-card coin-card" data-component="CoinWallet">
+          <div class="coin-card-head">
+            <span class="coin-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg></span>
+            <h2>技能币</h2>
+          </div>
+          <p class="coin-balance"><span data-coin-balance>120</span><small>枚</small></p>
+          <p class="side-note">完成一次交换并互评，双方各得 10 枚。课时不对等时，用来补差额。</p>
+          <dl class="coin-ledger">
+            <div><dt>完成交换</dt><dd id="ledger-earned">+30</dd></div>
+            <div><dt>补差额</dt><dd id="ledger-spent">−20</dd></div>
+          </dl>
+        </section>
+
+        <section class="side-card" data-component="SwapTip">
+          <h2>第一次交换，怎么开口</h2>
+          <p class="side-note">别只发“在吗”。说清楚三件事：你想换什么、你能拿出什么、你什么时间方便。对方更容易答应。</p>
+          <button class="btn btn-secondary btn-block" type="button" data-action="open-publish" data-mode="teach">先补全我的技能</button>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-component="SiteFooter">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-light" href="index.html#/home" aria-label="SkillSwap 首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">SkillSwap</span>
+      </a>
+      <p>用你会的手艺，换一门想学的。<br>教的人被看见，学的人少花冤枉钱。</p>
+    </div>
+    <div class="footer-col">
+      <h2>产品</h2>
+      <a href="index.html#/discover">发现技能</a>
+      <a href="index.html#/swaps">我的交换</a>
+      <button class="footer-link" type="button" data-action="open-publish">发布技能</button>
+    </div>
+    <div class="footer-col">
+      <h2>规则</h2>
+      <a href="index.html#/profile">交换守则</a>
+      <a href="index.html#/profile">信用与评价</a>
+      <a href="index.html#/profile">技能币说明</a>
+    </div>
+    <div class="footer-col">
+      <h2>关于</h2>
+      <p class="footer-note">这是一个用于笔试演示的产品原型，不含真实账号与支付。所有内容保存在本地浏览器。</p>
+      <button class="footer-link" type="button" data-action="reset-demo">重置演示数据</button>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <p>SkillSwap · 2026 产品原型</p>
+    <p>Made for swapping, not selling.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航" data-component="TabBar">
+  <a href="index.html#/home" data-nav="home">
+    <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>
+    <span>首页</span>
+  </a>
+  <a href="index.html#/discover" data-nav="discover">
+    <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg>
+    <span>发现</span>
+  </a>
+  <button class="tabbar-publish" type="button" data-action="open-publish" aria-label="发布技能">
+    <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+  </button>
+  <a href="index.html#/swaps" data-nav="swaps">
+    <svg class="icon" aria-hidden="true"><use href="#i-swap"></use></svg>
+    <span>交换</span>
+  </a>
+  <a href="index.html#/profile" data-nav="profile">
+    <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+<!-- ===== 弹窗 ===== -->
+<div class="modal-layer" id="modal-layer" hidden>
+
+  <div class="modal" id="modal-publish" role="dialog" aria-modal="true" aria-labelledby="publish-title" hidden>
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">发布</p>
+        <h2 id="publish-title">加一条技能</h2>
+      </div>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="关闭">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="publish-form" novalidate>
+      <div class="segmented" role="group" aria-label="发布类型">
+        <button class="segment is-active" type="button" data-pub-mode="teach" aria-pressed="true">我能教</button>
+        <button class="segment" type="button" data-pub-mode="want" aria-pressed="false">我想学</button>
+      </div>
+
+      <div class="field">
+        <label for="pub-skill">技能名称</label>
+        <input id="pub-skill" name="skill" type="text" maxlength="20" placeholder="比如：吉他弹唱、Python 入门" required>
+        <p class="field-error" id="pub-skill-error" hidden>写一个具体点的技能名，2 到 20 个字。</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pub-category">类别</label>
+          <select id="pub-category" name="category">
+            <option value="music">乐器</option>
+            <option value="code">编程</option>
+            <option value="image">影像</option>
+            <option value="language">语言</option>
+            <option value="craft">手作</option>
+            <option value="body">身体</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pub-level" id="pub-level-label">我能教到的程度</label>
+          <select id="pub-level" name="level">
+            <option>能带零基础</option>
+            <option>能带到入门</option>
+            <option>可以陪练进阶</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="pub-format-field">
+        <label for="pub-format">交换形式</label>
+        <select id="pub-format" name="format">
+          <option>一对一</option>
+          <option>小组（2 到 4 人）</option>
+          <option>线上陪练</option>
+          <option>线下同城</option>
+        </select>
+      </div>
+
+      <fieldset class="field">
+        <legend>方便的时间</legend>
+        <div class="chip-wrap" id="pub-times">
+          <button class="chip" type="button" data-pub-time="周二晚">周二晚</button>
+          <button class="chip" type="button" data-pub-time="周三晚">周三晚</button>
+          <button class="chip" type="button" data-pub-time="周四晚">周四晚</button>
+          <button class="chip" type="button" data-pub-time="周六下午">周六下午</button>
+          <button class="chip" type="button" data-pub-time="周日下午">周日下午</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="pub-note">一句话说明</label>
+        <textarea id="pub-note" name="note" rows="3" maxlength="80" placeholder="你打算怎么教，或者你想学到什么程度"></textarea>
+      </div>
+
+      <p class="form-hint" id="publish-hint">发布后会出现在你的名片和匹配结果里。</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-action="close-modal">先不发布</button>
+        <button class="btn btn-primary" type="submit">发布到名片</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="modal-swap" role="dialog" aria-modal="true" aria-labelledby="swap-title" hidden>
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">发起交换</p>
+        <h2 id="swap-title">和 <span id="swap-person-name">陈屿</span> 换一次</h2>
+      </div>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="关闭">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="exchange-preview" id="exchange-preview"></div>
+
+    <form id="swap-form" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="swap-freq">频率</label>
+          <select id="swap-freq" name="freq">
+            <option>每周 1 次</option>
+            <option>每周 2 次</option>
+            <option>每两周 1 次</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="swap-time">第一次时间</label>
+          <select id="swap-time" name="time">
+            <option>本周二晚</option>
+            <option>本周四晚</option>
+            <option>本周六下午</option>
+            <option>本周日下午</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend>交换方式</legend>
+        <div class="radio-row">
+          <label class="radio"><input type="radio" name="mode" value="线上" checked><span>线上</span></label>
+          <label class="radio"><input type="radio" name="mode" value="同城"><span>同城见面</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="swap-note">想先说一句</label>
+        <textarea id="swap-note" name="note" rows="3" maxlength="120" placeholder="比如：我周三晚上都有空，可以先试一节课"></textarea>
+      </div>
+
+      <div class="coin-callout" id="coin-callout">
+        <svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg>
+        <p>两边课时相当，这次不需要技能币。</p>
+      </div>
+
+      <p class="form-hint">发出后对方会收到请求，确认之后才正式进入交换。</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-action="close-modal">再想想</button>
+        <button class="btn btn-primary" type="submit">发出交换请求</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="modal-review" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">互评</p>
+        <h2 id="review-title">给这次交换打分</h2>
+      </div>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="关闭">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <p class="review-with">这次交换的对方：<strong id="review-person">老周</strong></p>
+
+    <form id="review-form">
+      <fieldset class="field">
+        <legend>整体感受</legend>
+        <div class="star-input" id="star-input" role="radiogroup" aria-label="评分">
+          <button class="star-btn" type="button" data-star="1" role="radio" aria-checked="false" aria-label="1 分">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+          <button class="star-btn" type="button" data-star="2" role="radio" aria-checked="false" aria-label="2 分">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+          <button class="star-btn" type="button" data-star="3" role="radio" aria-checked="false" aria-label="3 分">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+          <button class="star-btn" type="button" data-star="4" role="radio" aria-checked="false" aria-label="4 分">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+          <button class="star-btn" type="button" data-star="5" role="radio" aria-checked="false" aria-label="5 分">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          </button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>哪个词最像这次交换</legend>
+        <div class="chip-wrap" id="review-tags">
+          <button class="chip" type="button" data-review-tag="讲得清楚">讲得清楚</button>
+          <button class="chip" type="button" data-review-tag="有耐心">有耐心</button>
+          <button class="chip" type="button" data-review-tag="准备充分">准备充分</button>
+          <button class="chip" type="button" data-review-tag="准时">准时</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="review-text">留一句话</label>
+        <textarea id="review-text" name="text" rows="3" maxlength="120" placeholder="对方哪里帮到了你，或者下次可以怎么更好"></textarea>
+      </div>
+
+      <p class="form-hint">提交后双方各得 10 枚技能币，这次交换会进入「已完成」。</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-action="close-modal">稍后再评</button>
+        <button class="btn btn-primary" type="submit">提交评价</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+<div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p class="noscript-note">这个原型需要开启 JavaScript 才能切换页面和演示交换流程。</p>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
